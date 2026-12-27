@@ -10,7 +10,7 @@ permissions:
 jobs:
   test:
     if: github.repository == 'kennyligthart/t3code' && github.event.repository.visibility == 'public' && !github.event.deleted
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 40
     steps:
       - name: Check out the pushed commit
