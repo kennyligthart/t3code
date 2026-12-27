@@ -1135,10 +1135,14 @@ describe("composerDraftStore project draft thread mapping", () => {
     const store = useComposerDraftStore.getState();
     const group = { id: "group-1", name: "Launch" };
     const logicalKey = scopedProjectKey(projectRef);
-    store.setProjectDraftThreadId(projectRef, draftId, { threadId });
+    store.setProjectDraftThreadId(projectRef, draftId, {
+      threadId,
+      environmentSelection: "project-default",
+    });
     store.setPrompt(draftId, "ordinary draft");
     store.setLogicalProjectDraftThreadId(logicalKey, projectRef, otherDraftId, {
       threadId: otherThreadId,
+      environmentSelection: "user-auto",
       group,
     });
 
@@ -1159,10 +1163,12 @@ describe("composerDraftStore project draft thread mapping", () => {
     );
     expect(hydrated.draftThreadsByThreadKey[otherDraftId]).toMatchObject({
       environmentId: OTHER_TEST_ENVIRONMENT_ID,
+      environmentSelection: "user-auto",
       logicalProjectKey: logicalKey,
       group,
     });
     expect(hydrated.draftThreadsByThreadKey[draftId]?.group).toBeUndefined();
+    expect(hydrated.draftThreadsByThreadKey[draftId]?.environmentSelection).toBe("project-default");
     expect(hydrated.logicalProjectDraftThreadKeyByLogicalProjectKey[logicalKey]).toBe(draftId);
   });
 
